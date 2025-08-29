@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Full Stack Development | Web Dev Mini-Site</title>
+  <meta name="description" content="Full Stack Development - educational mini-site covering Full Stack, HTML, CSS, Bootstrap, and JavaScript.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">
+      <i class="bi bi-layers-half me-1"></i> Web Dev Mini-Site
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="fullstackdevelopment.html">Full Stack</a></li>
+        <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+        <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+        <li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li>
+        <li class="nav-item"><a class="nav-link" href="js.html">JavaScript</a></li>
+      </ul>
+      <div class="d-flex align-items-center ms-lg-3">
+        <button id="themeToggle" class="btn btn-outline-secondary btn-sm" type="button" title="Toggle theme">
+          <i class="bi bi-moon-stars"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<section class="py-5">
+  <div class="container">
+    <h1 class="mb-4"><i class="bi bi-diagram-3 me-2"></i>What is Full Stack Development?</h1>
+    <p class="lead">Full stack developers understand the <strong>frontend</strong> (what users see), the <strong>backend</strong>
+      (the logic and APIs), the <strong>database</strong> (data storage), and <strong>DevOps</strong> (deployment & delivery).
+      They can take a feature from idea to production.</p>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="h6 text-uppercase text-secondary">Frontend</h3>
+            <p>UI built with HTML, CSS, JS. Concerns: accessibility, responsiveness, performance, UX.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="h6 text-uppercase text-secondary">Backend</h3>
+            <p>APIs, authentication, business rules. Often REST or GraphQL; stateless services that talk to data stores.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="h6 text-uppercase text-secondary">Database</h3>
+            <p>Relational (SQL) or document (NoSQL). Concerns: modeling, migrations, indexing, transactions.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="h6 text-uppercase text-secondary">DevOps</h3>
+            <p>Testing, CI/CD, containers, cloud hosting, monitoring. Delivers software reliably and safely.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-5">
+
+    <h2 class="h4">Typical request flow</h2>
+    <ol class="list-group list-group-numbered shadow-sm">
+      <li class="list-group-item">User clicks a button in the browser UI.</li>
+      <li class="list-group-item">Frontend calls a <code>fetch()</code> request to an API endpoint.</li>
+      <li class="list-group-item">Backend validates, runs business logic, and queries the database.</li>
+      <li class="list-group-item">JSON response returns; the frontend updates the DOM.</li>
+    </ol>
+
+    <div class="alert alert-info mt-4" role="alert">
+      <i class="bi bi-lightning-charge me-1"></i>
+      In this mini-site, everything is client-side only — there’s <strong>no backend</strong>. We simulate API calls below.
+    </div>
+
+    <div class="card mt-4">
+      <div class="card-body">
+        <h3 class="h6 text-uppercase text-secondary">Simulated API demo</h3>
+        <p>Click <em>Load Users</em> to mimic fetching data. We use a tiny JSON object and render a table.</p>
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary" id="loadUsersBtn"><i class="bi bi-cloud-arrow-down"></i> Load Users</button>
+          <button class="btn btn-outline-secondary" id="clearUsersBtn">Clear</button>
+        </div>
+        <div class="table-responsive mt-3">
+          <table class="table table-sm align-middle" id="usersTable">
+            <thead><tr><th>#</th><th>Name</th><th>Role</th><th>Stack</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-top mt-5 py-4">
+  <div class="container small text-secondary d-flex flex-wrap justify-content-between align-items-center">
+    <span>© 2025 Web Dev Mini-Site</span>
+    <span>Last updated: August 29, 2025</span>
+  </div>
+</footer>
+
+<button id="backToTop" class="btn btn-primary rounded-circle shadow back-to-top" title="Back to top">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>
